@@ -85,8 +85,29 @@ function fotosR2(lista) {
   return (lista || [])
     .slice()
     .sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0))
-    .map(f => f.url_r2_medium || f.url_r2_original || '')
+    .map(f => f.url_r2_medium || f.url_r2_original || variante(f.url))
     .filter(u => FOTOS_HOST.test(u));
+}
+
+// 2026-11-30: las fotos subidas desde la app de gestión no traen url_r2_*;
+// se usa su URL base de R2 con la variante _medium.webp (misma regla que
+// urlFoto() de Red Desguace). Antes salían sin foto en la web.
+function variante(url) {
+  if (!url || !FOTOS_HOST.test(url)) return '';
+  return /\.(jpg|jpeg|png|webp|gif|avif)$/i.test(url) ? url : `${url}_medium.webp`;
+}
+
+// 2026-11-30: en Red Desguace conviven familias con y sin tilde
+// («MOTOR / ADMISIÓN / ESCAPE» y «MOTOR / ADMISION / ESCAPE»). Generaban el
+// mismo fichero de familia y uno pisaba al otro: miles de piezas salían sin
+// foto y al abrirlas «no existe». Se unifican en un solo nombre.
+const FAMILIAS = ['ACCESORIOS','ALUMBRADO','CAMBIO / EMBRAGUE','CARROCERÍA FRONTAL',
+  'CARROCERÍA LATERALES','CARROCERÍA TRASERA','CLIMATIZACIÓN','DIRECCIÓN / TRANSMISIÓN',
+  'ELECTRICIDAD','GENERICO','INTERIOR','MOTOR / ADMISIÓN / ESCAPE','MOTOS','SUSPENSIÓN / FRENOS'];
+const sinTilde = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
+const FAM_MAP = new Map(FAMILIAS.map(f => [sinTilde(f), f]));
+function familia(f) {
+  return FAM_MAP.get(sinTilde(f)) || 'GENERICO';
 }
 
 // CSV con ';' y comillas cuando hace falta
@@ -109,13 +130,13 @@ async function main() {
 
   const vehiculos = await leerTodo(
     'vehiculos',
-    'id,codvehiculo,marca,modelo,motor_version,cambio_version,ano_version,bastidor_anonimizado,color,puertas,kilometraje,tipo_combustible,codigo_motor,fotos_vehiculos(orden,url_r2_medium,url_r2_original)',
+    'id,codvehiculo,marca,modelo,motor_version,cambio_version,ano_version,bastidor_anonimizado,color,puertas,kilometraje,tipo_combustible,codigo_motor,fotos_vehiculos(orden,url,url_r2_medium,url_r2_original)',
     { socio_id: `eq.${SOCIO_ID}`, activo: 'is.true' }
   );
 
   const piezas = await leerTodo(
     'piezas',
-    'id,refid,familia,articulo,marca,modelo,modelo_inicio,modelo_fin,motor_version,cambio_version,ref_visual,ref_catalogo,precio,ano_pieza,nota_publica,fecha_actualizacion,vehiculo_id,fotos(orden,url_r2_medium,url_r2_original)',
+    'id,refid,familia,articulo,marca,modelo,modelo_inicio,modelo_fin,motor_version,cambio_version,ref_visual,ref_catalogo,precio,ano_pieza,nota_publica,fecha_actualizacion,vehiculo_id,fotos(orden,url,url_r2_medium,url_r2_original)',
     { socio_id: `eq.${SOCIO_ID}`, activa: 'is.true' }
   );
 
@@ -147,7 +168,7 @@ async function main() {
     const cv = p.vehiculo_id ? (codPorId.get(p.vehiculo_id) || '') : '';
     if (cv) conVeh++;
     pLineas.push(linea([
-      p.refid, p.familia, p.articulo, p.marca, p.modelo, p.modelo_inicio, p.modelo_fin,
+      p.refid, familia(p.familia), p.articulo, p.marca, p.modelo, p.modelo_inicio, p.modelo_fin,
       p.motor_version, p.cambio_version, p.ref_visual, p.ref_catalogo, precioES(p.precio),
       p.ano_pieza, p.nota_publica, (p.fecha_actualizacion || '').replace('T', ' ').slice(0, 19),
       cv, imgs.join(','),
