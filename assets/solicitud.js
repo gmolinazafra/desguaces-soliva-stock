@@ -1,6 +1,6 @@
 /* =============================================================================
    Formulario «Solicita tu baja o valoración» → entra en RedDesguace Gest (Recogidas)
-   Uso: <script src="assets/solicitud.js" data-token="…" data-empresa="…" data-whatsapp="34…"
+   Uso: <script src="assets/solicitud.js" data-formulario="…" data-empresa="…" data-whatsapp="34…"
           data-privacidad="/privacidad" data-color="#…" [data-sin-aviso-cookies="1"] defer></script>
    Cualquier elemento con data-solicitud="baja" | "valoracion" abre el formulario.
    Aviso de cookies incluido (solo almacenamiento técnico: no hay cookies de análisis ni publicidad).
@@ -12,7 +12,7 @@
   const yo = document.currentScript;
   const CFG = {
     api: (yo && yo.dataset.api) || "https://gest.reddesguace.com/api/v1/solicitudes",
-    token: (yo && yo.dataset.token) || "",
+    token: (yo && (yo.dataset.formulario || yo.dataset.token)) || "",
     empresa: (yo && yo.dataset.empresa) || "el desguace",
     wa: (yo && yo.dataset.whatsapp) || "",
     privacidad: (yo && yo.dataset.privacidad) || "/privacidad",
