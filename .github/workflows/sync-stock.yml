@@ -63,7 +63,7 @@ jobs:
           # package.json y los CSV intermedios quedaban a la vista en
           # desguacessoliva.com/scripts/… con la configuración de la descarga.
           rm -rf _site && mkdir _site
-          cp -r index.html favicon.ico CNAME assets _site/
+          cp -r index.html aviso-legal.html privacidad.html cookies.html favicon.ico CNAME assets _site/
           mkdir -p _site/data
           cp -r data/meta.json data/vehiculos.json data/index data/familias _site/data/
           # Nunca publicar los CSV de origen
