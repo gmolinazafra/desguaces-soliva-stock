@@ -5,6 +5,10 @@ const CONFIG = {
   // Número de WhatsApp en formato internacional sin '+', espacios ni guiones
   whatsappNumber: "34649903695",
 
+  // Compra online: el botón «Comprar» lleva a la ficha de la pieza en Red Desguace
+  // (pago seguro y envío). Se localiza por socio + referencia.
+  reddesguaceSocio: "f6847540-9195-4f76-9d0f-b3b0883c52fc",
+
   metaUrl:       "data/meta.json",
   firstUrl:      "data/index/first.json",
   indexUrl:      "data/index/all.json",
@@ -107,6 +111,11 @@ function debounce(fn, ms) {
 function whatsappUrl(text) {
   return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
+/* Compra online de la pieza en Red Desguace (misma referencia, mismo desguace) */
+function comprarUrl(ref) {
+  return `https://www.reddesguace.com/ir/pieza?socio=${CONFIG.reddesguaceSocio}&ref=${encodeURIComponent(ref)}&desde=desguacessoliva`;
+}
+const CART_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.8l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21.5 8H6.2"/></svg>`;
 /* Mensaje de WhatsApp de la tarjeta del catálogo (sin abrir la ficha) */
 function mensajeTarjeta(art, vehTexto, id, precio) {
   return `Hola, escribo desde la web de Desguaces Soliva (desguacessoliva.com).
@@ -429,9 +438,12 @@ function renderNextPage() {
           ${priceHtml}
           <span class="card-year">${y0 || y1 || ""}</span>
         </div>
-        <a class="card-wa" href="${escapeHtml(whatsappUrl(mensajeTarjeta(row[COL.art] || title, vehicleString(brand, model, y0, y1), id, price)))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: ${escapeHtml(title)}">
-          ${WA_ICON}<span>Consultar<span class="wa-largo"> por WhatsApp</span></span>
-        </a>
+        <div class="card-acciones${price && price > 0 ? "" : " sin-compra"}">
+          ${price && price > 0 ? `<a class="card-comprar" href="${escapeHtml(comprarUrl(id))}" target="_blank" rel="noopener" aria-label="Comprar online: ${escapeHtml(title)}">${CART_ICON}<span>Comprar</span></a>` : ""}
+          <a class="card-wa" href="${escapeHtml(whatsappUrl(mensajeTarjeta(row[COL.art] || title, vehicleString(brand, model, y0, y1), id, price)))}" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: ${escapeHtml(title)}">
+            ${WA_ICON}<span class="wa-texto">Consultar<span class="wa-largo"> por WhatsApp</span></span>
+          </a>
+        </div>
       </div>
     `;
     frag.appendChild(card);
@@ -687,6 +699,13 @@ Me interesa esta pieza del catálogo:
         })()}
       </div>
 
+      ${pieza.p && pieza.p > 0 ? `
+      <a class="cta-comprar" href="${escapeHtml(comprarUrl(pieza.id))}" target="_blank" rel="noopener">
+        ${CART_ICON}
+        Comprar online
+      </a>
+      <p class="cta-note cta-note-compra">Pago seguro y envío a toda España a través de Red Desguace.</p>` : ""}
+
       <a class="cta-wa" href="${whatsappUrl(msg)}" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.2-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.5-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5 0-.1-.6-1.4-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-1 .9-1 2.3 0 1.4 1 2.7 1.2 2.9.1.2 2 3.1 5 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.1-1.3 0-.1-.2-.2-.5-.3zM12 2A10 10 0 0 0 3.4 17l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm6 16.1a8.3 8.3 0 0 1-12.7 1.1l-.3-.2-3 .8.8-2.9-.2-.3a8.3 8.3 0 1 1 15.4-1.4 8.3 8.3 0 0 1 0 2.9z"/>
@@ -717,7 +736,7 @@ Me interesa esta pieza del catálogo:
 
 /* ---------- eventos ---------- */
 document.getElementById("grid").addEventListener("click", e => {
-  if (e.target.closest(".card-wa")) return; // el botón de WhatsApp no abre la ficha
+  if (e.target.closest(".card-wa, .card-comprar")) return; // los botones de comprar y WhatsApp no abren la ficha
   const card = e.target.closest(".card");
   if (card) openProduct(parseInt(card.dataset.idx, 10));
 });

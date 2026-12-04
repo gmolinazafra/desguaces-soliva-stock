@@ -164,6 +164,22 @@ body{margin:0;background:#fff;color:var(--sv-ink);font-family:var(--sv-body)}
 .card .card-wa:hover{background:#1ebe5a;color:#fff}
 .card .card-wa:focus-visible{outline:3px solid var(--sv-navy);outline-offset:2px}
 .card .card-wa svg{width:16px;height:16px;flex:none}
+/* Comprar (lleva a Red Desguace) + WhatsApp en la misma fila */
+.card .card-acciones{display:flex;gap:.45rem;margin-top:.75rem}
+.card .card-acciones .card-wa{margin-top:0;flex:none;width:2.6rem;padding:0;aspect-ratio:1}
+.card .card-acciones .card-wa .wa-texto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card .card-acciones.sin-compra .card-wa{flex:1;width:auto;aspect-ratio:auto;padding:.6rem .7rem}
+.card .card-acciones.sin-compra .card-wa .wa-texto{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.card .card-comprar{flex:1;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.6rem .7rem;border-radius:999px;background:var(--sv-orange);color:#fff;font:700 .85rem var(--sv-body);text-decoration:none;line-height:1.2;box-shadow:0 4px 12px rgba(242,106,27,.28);transition:background .15s,transform .15s}
+.card .card-comprar:hover{background:var(--sv-orange-d);color:#fff;transform:translateY(-1px)}
+.card .card-comprar:focus-visible{outline:3px solid var(--sv-navy);outline-offset:2px}
+.card .card-comprar svg{width:17px;height:17px;flex:none}
+.cta-comprar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 22px;margin-bottom:.35rem;border-radius:100px;background:var(--sv-orange);color:#fff;font:700 15px var(--sv-body);text-decoration:none;box-shadow:0 4px 14px rgba(242,106,27,.32);transition:background .15s,transform .15s}
+.cta-comprar:hover{background:var(--sv-orange-d);color:#fff;transform:translateY(-1px)}
+.cta-comprar:focus-visible{outline:3px solid var(--sv-navy);outline-offset:3px}
+.cta-comprar svg{width:20px;height:20px}
+.cta-note-compra{margin:0 0 1rem}
+@media (prefers-reduced-motion:reduce){.card .card-comprar,.cta-comprar{transition:none}}
 .card .card-foot{margin-top:auto}
 @media (max-width:720px){.card .card-wa{font-size:.8rem;padding:.55rem .5rem;gap:.4rem}.card .card-wa svg{width:15px;height:15px}.card .card-wa .wa-largo{display:none}}
 
@@ -472,7 +488,7 @@ body{margin:0;background:#fff;color:var(--sv-ink);font-family:var(--sv-body)}
   <div class="modal-body" id="modal-body"></div>
 </dialog>
 
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v=20261204" defer></script>
 <script src="https://www.limonadaweb.com/cat-verificado/sello.js" defer></script>
 <script src="https://limonadaweb.com/sello/sello.js" defer></script>
 <script src="assets/soliva-bot.js?v=6" defer></script>
