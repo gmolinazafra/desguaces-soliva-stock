@@ -880,9 +880,9 @@ button { font-family: inherit; }
 }
 
 @media (max-width: 720px) {
-  .modal-body { grid-template-columns: 1fr; }
-  /* Imagen compacta para dejar sitio al contenido */
-  .modal-media { min-height: 0; aspect-ratio: 16/9; max-height: 32vh; }
+  /* Móvil: foto arriba y ficha debajo, todo se desplaza junto (antes la foto pisaba el texto) */
+  .modal-body { display: block; min-height: 0; max-height: calc(100dvh - 16px); overscroll-behavior: contain; }
+  .modal-media { min-height: 0; height: auto; aspect-ratio: 16/9; max-height: none; }
 
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -915,8 +915,8 @@ button { font-family: inherit; }
   .toolbar { flex-direction: column; align-items: stretch; }
 
   /* Modal optimizado para que precio + botón se vean sin scroll */
-  .product-modal { max-height: 98vh; }
-  .modal-info { padding: 12px 14px 14px; }
+  .product-modal { max-height: calc(100dvh - 16px); width: calc(100vw - 16px); }
+  .modal-info { padding: 12px 14px calc(16px + env(safe-area-inset-bottom)); }
   .modal-info .card-cat { margin-bottom: 4px; font-size: 10px; }
   .modal-info h2 { font-size: 15px; margin-bottom: 4px; line-height: 1.15; }
   .modal-vehicle { font-size: 10px; margin-bottom: 8px; }
