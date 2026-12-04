@@ -180,6 +180,18 @@ body{margin:0;background:#fff;color:var(--sv-ink);font-family:var(--sv-body)}
 .cta-comprar svg{width:20px;height:20px}
 .cta-note-compra{margin:0 0 1rem}
 @media (prefers-reduced-motion:reduce){.card .card-comprar,.cta-comprar{transition:none}}
+/* Tarjetas estrechas (móvil): «Comprar» y WhatsApp caben siempre en la tarjeta; precio e «IVA inc.» separados */
+.card .card-comprar{min-width:0}
+.card .card-comprar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .card-price-wrap{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:2px 5px}
+.card .card-iva-badge{font-size:11px;font-weight:600;color:var(--sv-muted,#5A6478)}
+@media (max-width:720px){
+  .card .card-acciones{gap:.35rem}
+  .card .card-comprar{padding:.55rem .5rem;font-size:.8rem;gap:.3rem}
+  .card .card-comprar svg{width:15px;height:15px}
+  .card .card-acciones .card-wa{width:2.3rem;min-width:2.3rem}
+}
+@media (max-width:380px){.card .card-comprar svg{display:none}}
 .card .card-foot{margin-top:auto}
 @media (max-width:720px){.card .card-wa{font-size:.8rem;padding:.55rem .5rem;gap:.4rem}.card .card-wa svg{width:15px;height:15px}.card .card-wa .wa-largo{display:none}}
 
