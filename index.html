@@ -129,7 +129,13 @@ body{margin:0;background:#fff;color:var(--sv-ink);font-family:var(--sv-body)}
 .sv-brand-tile:focus-visible{outline:3px solid var(--sv-orange);outline-offset:2px}
 .sv-brand-tile img{height:38px;max-width:86%;width:auto;object-fit:contain;display:block}
 .sv-brand-tile .ct{font-size:.76rem;font-weight:800;color:var(--sv-orange-d);font-variant-numeric:tabular-nums}
-.sv-brands-more{margin:1.75rem 0 0;color:var(--sv-muted);font-weight:700;font-size:.9rem}
+.sv-brands-toggle{display:inline-flex;align-items:center;gap:.4rem;margin:1.25rem 0 0;padding:.55rem 1rem;border:1.5px solid var(--sv-line);border-radius:999px;background:#fff;color:var(--sv-navy);font:700 .88rem var(--sv-body);cursor:pointer}
+.sv-brands-toggle:hover{border-color:var(--sv-orange);color:var(--sv-orange-d)}
+.sv-brands-toggle:focus-visible{outline:3px solid var(--sv-orange);outline-offset:2px}
+.sv-brands-toggle span{color:var(--sv-muted);font-weight:600}
+.sv-brands-toggle svg{transition:transform .2s ease}
+.sv-brands-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sv-brands[hidden]{display:none}
 @media (max-width:1020px){.sv-brand-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:520px){.sv-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.sv-brand-tile{min-height:92px}}
 .sv-brands{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
@@ -448,8 +454,8 @@ html.sv-navidad-abierta{overflow:hidden}
     <h2 class="sv-h2">Busca por marca</h2>
     <p class="sv-lead" id="sv-brands-empty">Las marcas aparecen aquí en cuanto carga el catálogo.</p>
     <div class="sv-brand-grid" id="sv-brand-grid"></div>
-    <p class="sv-brands-more" id="sv-brands-more" hidden>Más marcas</p>
-    <div class="sv-brands" id="sv-brands"></div>
+    <button type="button" class="sv-brands-toggle" id="sv-brands-more" aria-expanded="false" aria-controls="sv-brands" hidden>Ver todas las marcas <span id="sv-brands-num"></span> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="sv-brands" id="sv-brands" hidden></div>
   </div>
 </section>
 
@@ -737,7 +743,18 @@ html.sv-navidad-abierta{overflow:hidden}
       b.addEventListener('click', function(){ elegirMarca(m); });
       rej.appendChild(b);
     });
-    if (mas) mas.hidden = resto.length === 0;
+    if (mas) {
+      mas.hidden = resto.length === 0;
+      var num = $('sv-brands-num'); if (num) num.textContent = '(' + resto.length + ' más)';
+      if (!mas.dataset.listo) {
+        mas.dataset.listo = '1';
+        mas.addEventListener('click', function(){
+          var abrir = caja.hidden; caja.hidden = !abrir;
+          mas.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+          mas.firstChild.nodeValue = abrir ? 'Ocultar marcas ' : 'Ver todas las marcas ';
+        });
+      }
+    }
     resto.forEach(function(m){
       var b = document.createElement('button');
       b.type = 'button';
