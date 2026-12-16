@@ -317,6 +317,10 @@ const brandList = [...brandsModels.keys()].sort();
 const brandIdx = Object.fromEntries(brandList.map((b, i) => [b, i]));
 
 // Reemplazar familia y marca por su índice en cada entrada
+// Piezas por marca (antes de compactar las filas), para la portada
+const brandCounts = {};
+for (const row of indexAll) { if (row[2]) brandCounts[row[2]] = (brandCounts[row[2]] || 0) + 1; }
+
 const indexCompact = indexAll.map(row => {
   // [id, familia, marca, modelo, y0, y1, p, h, art, t, u]
   row[1] = familyIdx[row[1]] ?? -1;
@@ -382,6 +386,7 @@ const meta = {
   total: indexAll.length,
   families: [...families.keys()].sort(),
   familyCounts,
+  brandCounts,
   brands: [...brandsModels.keys()].sort(),
   modelsByBrand: Object.fromEntries(
     [...brandsModels.entries()]

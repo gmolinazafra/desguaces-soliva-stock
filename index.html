@@ -111,8 +111,18 @@ body{margin:0;background:#fff;color:var(--sv-ink);font-family:var(--sv-body)}
 .sv-lead{margin:.6rem 0 0;color:var(--sv-muted);font-size:1rem;line-height:1.55;max-width:46em}
 
 /* Marcas */
-.sv-brands{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
-.sv-brands button{border:1.5px solid var(--sv-line);background:#fff;color:var(--sv-navy);font:700 .9rem var(--sv-body);padding:.7rem 1.1rem;border-radius:12px;cursor:pointer}
+.sv-brand-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.75rem;margin-top:1.5rem}
+.sv-brand-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;min-height:104px;padding:.8rem .5rem;background:#fff;border:1.5px solid var(--sv-line);border-radius:12px;cursor:pointer;font:inherit;color:var(--sv-ink);transition:border-color .12s ease,transform .12s ease,box-shadow .12s ease}
+.sv-brand-tile:hover{border-color:var(--sv-orange);transform:translateY(-3px);box-shadow:0 10px 24px rgba(14,30,63,.10)}
+.sv-brand-tile:focus-visible{outline:3px solid var(--sv-orange);outline-offset:2px}
+.sv-brand-tile img{height:38px;max-width:86%;width:auto;object-fit:contain;display:block}
+.sv-brand-tile .ct{font-size:.76rem;font-weight:800;color:var(--sv-orange-d);font-variant-numeric:tabular-nums}
+.sv-brands-more{margin:1.75rem 0 0;color:var(--sv-muted);font-weight:700;font-size:.9rem}
+@media (max-width:1020px){.sv-brand-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:520px){.sv-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.sv-brand-tile{min-height:92px}}
+.sv-brands{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.sv-brands button{border:1.5px solid var(--sv-line);background:#fff;color:var(--sv-navy);font:700 .85rem var(--sv-body);padding:.55rem .9rem;border-radius:999px;cursor:pointer}
+.sv-brands button span{color:var(--sv-muted);font-weight:600;margin-left:.3rem;font-variant-numeric:tabular-nums}
 .sv-brands button:hover{border-color:var(--sv-orange);color:var(--sv-orange-d)}
 
 /* Guía (tarjetas informativas existentes) */
@@ -167,6 +177,24 @@ body{margin:0;background:#fff;color:var(--sv-ink);font-family:var(--sv-body)}
 .sv-sello-aad img{display:block;width:190px;height:auto}
 .sv-sello-aad span{font:800 10.5px/1.1 var(--sv-body);letter-spacing:.03em;color:#3f5a17;white-space:nowrap}
 @media (max-width:900px){.sv-donde-grid{grid-template-columns:minmax(0,1fr)}}
+.sv-navidad{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:16px}
+.sv-navidad[hidden]{display:none}
+.sv-navidad-fondo{position:absolute;inset:0;background:rgba(6,14,32,.72);backdrop-filter:blur(3px);animation:svNavF .25s ease}
+.sv-navidad-caja{position:relative;width:min(400px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:linear-gradient(180deg,#16294F,#0A1630);color:#fff;border-radius:20px;padding:1.1rem 1.1rem 1.2rem;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:svNavC .35s cubic-bezier(.2,.9,.3,1.2)}
+.sv-navidad-x{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:400 26px/1 system-ui,sans-serif;cursor:pointer}
+.sv-navidad-x:hover{background:rgba(255,255,255,.26)}
+.sv-navidad-x:focus-visible,.sv-navidad-sonido:focus-visible{outline:3px solid var(--sv-orange);outline-offset:2px}
+.sv-navidad-kicker{margin:.2rem 0 0;color:#FFC870;font-weight:700;font-size:.85rem;letter-spacing:.02em}
+.sv-navidad-caja h2{margin:.1rem 0 .7rem;font:800 1.7rem var(--sv-display);color:#fff}
+.sv-navidad-video{position:relative;margin:0 auto;width:min(100%,calc((100dvh - 250px)*9/16));aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}
+.sv-navidad-video video{display:block;width:100%;height:100%;object-fit:cover}
+.sv-navidad-sonido{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);border:0;border-radius:999px;padding:.6rem 1rem;background:var(--sv-orange);color:#fff;font:700 .9rem var(--sv-body);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
+.sv-navidad-txt{margin:.8rem .3rem .9rem;color:#C7D0E2;font-size:.9rem;line-height:1.45}
+.sv-navidad-ok{justify-content:center}
+html.sv-navidad-abierta{overflow:hidden}
+@keyframes svNavF{from{opacity:0}}
+@keyframes svNavC{from{opacity:0;transform:translateY(18px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.sv-navidad-fondo,.sv-navidad-caja{animation:none}}
 .sv-sellos{max-width:var(--sv-wrap);margin:2.25rem auto 0;padding:1.5rem 1.5rem 0;box-sizing:border-box;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
 .sv-sellos-txt{flex:1 1 260px;margin:0;color:#C7D0E2}
 .sv-sellos-txt strong{color:#fff}
@@ -407,6 +435,8 @@ body{margin:0;background:#fff;color:var(--sv-ink);font-family:var(--sv-body)}
     <p class="sv-eyebrow">Catálogo</p>
     <h2 class="sv-h2">Busca por marca</h2>
     <p class="sv-lead" id="sv-brands-empty">Las marcas aparecen aquí en cuanto carga el catálogo.</p>
+    <div class="sv-brand-grid" id="sv-brand-grid"></div>
+    <p class="sv-brands-more" id="sv-brands-more" hidden>Más marcas</p>
     <div class="sv-brands" id="sv-brands"></div>
   </div>
 </section>
@@ -549,6 +579,51 @@ body{margin:0;background:#fff;color:var(--sv-ink);font-family:var(--sv-body)}
   <p class="copyleft"><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a> · <a href="#solicitud" data-solicitud="baja">Solicita tu baja o valoración</a><br>© <span id="year"></span> Desguaces Soliva · Powered by <a class="limonada-link" href="https://contacta.limonadaweb.com/" target="_blank" rel="noopener">Limonada Web</a></p>
 </footer>
 
+<!-- Felicitación de Navidad: ventana al entrar, se puede cerrar. Se muestra hasta el 03/01/2027 incluido -->
+<div class="sv-navidad" id="sv-navidad" hidden>
+  <div class="sv-navidad-fondo" data-cerrar-navidad></div>
+  <div class="sv-navidad-caja" role="dialog" aria-modal="true" aria-labelledby="sv-navidad-titulo">
+    <button type="button" class="sv-navidad-x" data-cerrar-navidad aria-label="Cerrar la felicitación">×</button>
+    <p class="sv-navidad-kicker">Desguaces Soliva os desea</p>
+    <h2 id="sv-navidad-titulo">¡Feliz Navidad!</h2>
+    <div class="sv-navidad-video">
+      <video id="sv-navidad-video" src="assets/navidad/felicitacion-navidad.mp4" poster="assets/navidad/portada.jpg" playsinline muted preload="metadata" controls></video>
+      <button type="button" class="sv-navidad-sonido" id="sv-navidad-sonido">🔊 Activar sonido</button>
+    </div>
+    <p class="sv-navidad-txt">Gracias por vuestra confianza en esta nueva etapa. Os hemos hecho un árbol con piezas de nuestro almacén.</p>
+    <button type="button" class="sv-btn sv-btn-primary sv-navidad-ok" data-cerrar-navidad>Ir a la web</button>
+  </div>
+</div>
+<script>
+(function(){
+  var FIN = new Date('2027-01-04T00:00:00+01:00');
+  var caja = document.getElementById('sv-navidad');
+  if (!caja || new Date() >= FIN) { if (caja) caja.remove(); return; }
+  try { if (sessionStorage.getItem('sv-navidad-visto')) return; } catch (e) {}
+  var v = document.getElementById('sv-navidad-video'), son = document.getElementById('sv-navidad-sonido');
+  var previo = null;
+  function cerrar(){
+    caja.hidden = true; document.documentElement.classList.remove('sv-navidad-abierta');
+    try { v.pause(); } catch (e) {}
+    try { sessionStorage.setItem('sv-navidad-visto', '1'); } catch (e) {}
+    document.removeEventListener('keydown', tecla);
+    if (previo && previo.focus) previo.focus();
+  }
+  function tecla(e){ if (e.key === 'Escape') cerrar(); }
+  function abrir(){
+    previo = document.activeElement;
+    caja.hidden = false; document.documentElement.classList.add('sv-navidad-abierta');
+    document.addEventListener('keydown', tecla);
+    var x = caja.querySelector('.sv-navidad-x'); if (x) x.focus();
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+  }
+  Array.prototype.forEach.call(caja.querySelectorAll('[data-cerrar-navidad]'), function(b){ b.addEventListener('click', cerrar); });
+  son.addEventListener('click', function(){ v.muted = false; v.currentTime = 0; v.play(); son.hidden = true; });
+  v.addEventListener('volumechange', function(){ if (!v.muted) son.hidden = true; });
+  setTimeout(abrir, 900);
+})();
+</script>
+
 <!-- Modal ficha pieza -->
 <dialog id="product-modal" class="product-modal" aria-labelledby="modal-title">
   <button class="modal-close" data-close aria-label="Cerrar">×</button>
@@ -607,31 +682,63 @@ body{margin:0;background:#fff;color:var(--sv-ink);font-family:var(--sv-body)}
     if (e.key === 'Enter') { e.preventDefault(); irAlCatalogo(); }
   });
 
-  /* Marcas: se generan a partir del desplegable que rellena app.js */
-  var sel = $('f-brand'), caja = $('sv-brands'), seccion = $('marcas');
-  function pintarMarcas(){
-    if (!sel || !caja || !seccion) return;
-    var opciones = Array.prototype.filter.call(sel.options, function(o){ return o.value; });
-    var aviso = $('sv-brands-empty');
-    if (aviso) aviso.hidden = opciones.length > 0;
-    if (!opciones.length) return;
-    caja.innerHTML = '';
-    opciones.slice(0, 60).forEach(function(o){
+  /* Marcas: las principales con su logo (ordenadas por piezas) y el resto como etiquetas */
+  var LOGOS = {
+    "CITROEN": "citroen.webp", "CITROËN": "citroen.webp", "RENAULT": "renault.webp", "PEUGEOT": "peugeot.webp", "FORD": "ford.webp",
+    "SEAT": "seat.webp", "VOLKSWAGEN": "volkswagen.webp", "OPEL": "opel.webp", "AUDI": "audi.webp", "NISSAN": "nissan.webp",
+    "MERCEDES-BENZ": "mercedes-benz.webp", "MERCEDES": "mercedes-benz.webp", "BMW": "bmw.webp", "KIA": "kia.webp", "DACIA": "dacia.webp",
+    "HYUNDAI": "hyundai.webp", "TOYOTA": "toyota.webp", "FIAT": "fiat.webp", "LAND ROVER": "land-rover.webp", "HONDA": "honda.webp",
+    "SUZUKI": "suzuki.webp", "VOLVO": "volvo.svg", "SKODA": "skoda.svg", "MINI": "mini.svg", "MAZDA": "mazda.svg",
+    "MITSUBISHI": "mitsubishi.svg", "CHEVROLET": "chevrolet.svg", "IVECO": "iveco.svg"
+  };
+  var OCULTAS = { "SIN MARCA": 1, "": 1 };
+  var fmt = function(n){ return new Intl.NumberFormat('es-ES').format(n); };
+  function nombreMarca(m){
+    var esp = { "BMW": "BMW", "KIA": "Kia", "SEAT": "Seat", "MERCEDES-BENZ": "Mercedes-Benz", "MINI": "Mini" };
+    return esp[m] || m.toLowerCase().replace(/(^|[\s-])(\S)/g, function(_, a, b){ return a + b.toUpperCase(); });
+  }
+  function elegirMarca(m){
+    var sel = $('f-brand'), n = 0;
+    (function probar(){
+      if (sel && Array.prototype.some.call(sel.options, function(o){ return o.value === m; })) {
+        sel.value = m; sel.dispatchEvent(new Event('change', { bubbles: true })); irAlCatalogo(); return;
+      }
+      if (++n < 40) setTimeout(probar, 150); else irAlCatalogo();
+    })();
+  }
+  function pintarMarcas(meta){
+    var rej = $('sv-brand-grid'), caja = $('sv-brands'), mas = $('sv-brands-more'), aviso = $('sv-brands-empty');
+    if (!rej || !caja || !meta || !meta.brands) return;
+    var cuenta = meta.brandCounts || {};
+    var todas = meta.brands.filter(function(m){ return !OCULTAS[m]; });
+    todas.sort(function(a, b){ return (cuenta[b] || 0) - (cuenta[a] || 0) || a.localeCompare(b); });
+    var conLogo = todas.filter(function(m){ return LOGOS[m]; }).slice(0, 24);
+    var resto = todas.filter(function(m){ return conLogo.indexOf(m) < 0; }).sort();
+    if (aviso) aviso.hidden = todas.length > 0;
+    rej.innerHTML = ''; caja.innerHTML = '';
+    conLogo.forEach(function(m){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'sv-brand-tile';
+      b.innerHTML = '<img src="assets/marcas/' + LOGOS[m] + '" alt="Logo ' + nombreMarca(m) + '" loading="lazy" width="80" height="38">' +
+        (cuenta[m] ? '<span class="ct">' + fmt(cuenta[m]) + ' piezas</span>' : '<span class="ct">' + nombreMarca(m) + '</span>');
+      b.setAttribute('aria-label', 'Recambios ' + nombreMarca(m) + (cuenta[m] ? ', ' + fmt(cuenta[m]) + ' piezas' : ''));
+      b.addEventListener('click', function(){ elegirMarca(m); });
+      rej.appendChild(b);
+    });
+    if (mas) mas.hidden = resto.length === 0;
+    resto.forEach(function(m){
       var b = document.createElement('button');
       b.type = 'button';
-      b.textContent = o.textContent;
-      b.addEventListener('click', function(){
-        sel.value = o.value;
-        sel.dispatchEvent(new Event('change', { bubbles: true }));
-        irAlCatalogo();
-      });
+      b.textContent = m;
+      if (cuenta[m]) { var sp = document.createElement('span'); sp.textContent = fmt(cuenta[m]); b.appendChild(sp); }
+      b.addEventListener('click', function(){ elegirMarca(m); });
       caja.appendChild(b);
     });
   }
-  if (sel && 'MutationObserver' in window) {
-    new MutationObserver(pintarMarcas).observe(sel, { childList: true });
-  }
-  pintarMarcas();
+  fetch('data/meta.json', { cache: 'no-cache' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(pintarMarcas)
+    .catch(function(){});
 })();
 </script>
 </body>
