@@ -939,3 +939,7 @@ button { font-family: inherit; }
   .card-title { font-size: 13px; }
   .card-price { font-size: 14px; }
 }
+
+/* 22/12/2026: teléfono de Eli, la asistente virtual (tarjeta «Directamente con nosotros») */
+.sv-asistente { margin: .9rem 0 0; font-size: .92rem; }
+.sv-asistente a { font-weight: 700; white-space: nowrap; }
