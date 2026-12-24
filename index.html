@@ -189,11 +189,10 @@ body{margin:0;background:#fff;color:var(--sv-ink);font-family:var(--sv-body)}
 .sv-donde-card p{margin:0;color:var(--sv-muted);font-size:.93rem;line-height:1.5;flex:1}
 .sv-donde-tag{align-self:flex-start;background:var(--sv-orange);color:#fff;font:700 .72rem var(--sv-body);letter-spacing:.04em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px}
 .sv-donde-card .sv-btn{align-self:flex-start}
-.sv-sello-aad{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:8px 10px 7px;border-radius:9px;background:#fff;border:2px solid #4c6b1f;text-decoration:none;transition:transform .16s ease}
-.sv-sello-aad:hover{transform:translateY(-1px)}
+.sv-sello-aad{display:inline-block;line-height:0;border-radius:50%;text-decoration:none;transition:transform .16s ease}
+.sv-sello-aad:hover{transform:scale(1.05)}
 .sv-sello-aad:focus-visible{outline:3px solid var(--sv-orange);outline-offset:3px}
-.sv-sello-aad img{display:block;width:190px;height:auto}
-.sv-sello-aad span{font:800 10.5px/1.1 var(--sv-body);letter-spacing:.03em;color:#3f5a17;white-space:nowrap}
+.sv-sello-aad img{display:block;width:104px;height:104px}
 @media (max-width:900px){.sv-donde-grid{grid-template-columns:minmax(0,1fr)}}
 .sv-navidad{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:16px}
 .sv-navidad[hidden]{display:none}
@@ -596,8 +595,7 @@ html.sv-navidad-abierta{overflow:hidden}
     <div class="sv-sellos-iconos">
       <div id="cat-verificado" data-tamano="96"></div>
       <a class="sv-sello-aad" href="https://asociacionandaluzadedesguaces.es/verificado/desguaces-soliva/" target="_blank" rel="noopener" title="Ver la ficha oficial de desguace verificado en la web de la Asociación Andaluza de Desguaces" aria-label="Socio de la Asociación Andaluza de Desguaces. Ver la ficha en asociacionandaluzadedesguaces.es">
-        <img src="assets/logo-aad.webp" alt="Asociación Andaluza de Desguaces, miembro de EGARA" width="190" height="39" loading="lazy" decoding="async">
-        <span>Desguace verificado · Ver ficha</span>
+        <img src="assets/sello-aad-verificado.png" alt="Sello Desguace verificado de la Asociación Andaluza de Desguaces" width="104" height="104" loading="lazy" decoding="async">
       </a>
       <div data-limonada-sello data-tema="oscuro"></div>
     </div>
