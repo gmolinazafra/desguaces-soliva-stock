@@ -51,7 +51,7 @@
   --sv-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --sv-wrap:1240px;
 }
-html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
 body{margin:0;background:#fff;color:var(--sv-ink);font-family:var(--sv-body)}
 .sv-wrap{max-width:var(--sv-wrap);margin:0 auto;padding:0 1.5rem;box-sizing:border-box}
 .sv-skip{position:absolute;left:-9999px}
@@ -176,6 +176,27 @@ body{margin:0;background:#fff;color:var(--sv-ink);font-family:var(--sv-body)}
 .sv-footer .contact-list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
 .sv-footer .contact-list li{display:flex;align-items:center;gap:.6rem}
 .sv-footer .contact-icon{display:inline-flex;color:var(--sv-orange)}
+.sv-eli{background:var(--sv-navy);color:#DCE3F0;padding:3.25rem 0;overflow:hidden}
+.sv-eli .sv-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) 210px minmax(0,360px);gap:2rem;align-items:center}
+.sv-eli .sv-h2{color:#fff}
+.sv-eli .sv-lead{color:#C7D0E2}
+.sv-eli-botones{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.5rem 0 0}
+.sv-eli-botones a{display:flex;align-items:center;gap:.75rem;padding:.7rem 1.25rem .7rem .9rem;border-radius:14px;text-decoration:none;font:800 1.08rem/1.2 var(--sv-display);white-space:nowrap;transition:transform .15s ease}
+.sv-eli-botones a:hover{transform:translateY(-2px)}
+.sv-eli-botones a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sv-eli-botones small{display:block;font:600 .8rem/1.2 var(--sv-body)}
+.sv-eli-wa{background:#25D366;color:#06270F}
+.sv-eli-tel{background:#fff;color:var(--sv-navy)}
+.sv-eli-tel svg{color:var(--sv-orange)}
+.sv-eli-nota{margin:1.1rem 0 0;font-size:.88rem;line-height:1.55;color:#C7D0E2;max-width:44em}
+.sv-eli-nota a{color:#fff;font-weight:700}
+.sv-eli-robot{width:100%;height:auto;display:block}
+.sv-eli-chat{background:#EFE7DD;border-radius:18px;padding:1rem;display:flex;flex-direction:column;gap:.55rem;font-size:.88rem;line-height:1.4;color:#1B2333;box-shadow:0 18px 44px rgba(0,0,0,.32)}
+.sv-eli-chat p{margin:0;max-width:86%;padding:.55rem .75rem;border-radius:12px;background:#fff;border-top-left-radius:3px;align-self:flex-start}
+.sv-eli-chat p.yo{background:#D9FDD3;align-self:flex-end;border-radius:12px;border-top-right-radius:3px}
+.sv-eli-chat figcaption{font-size:.74rem;color:#5B5348;text-align:center}
+@media (max-width:1080px){.sv-eli .sv-wrap{grid-template-columns:minmax(0,1fr) minmax(0,340px)}.sv-eli-robot{display:none}}
+@media (max-width:760px){.sv-eli{padding:2.5rem 0}.sv-eli .sv-wrap{grid-template-columns:minmax(0,1fr);gap:1.75rem}.sv-eli-botones a{flex:1 1 100%;box-sizing:border-box}}
 .sv-donde{background:#fff;padding:3.25rem 0 3.5rem}
 .sv-donde .sv-h2{margin-bottom:.4rem}
 .sv-donde-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.75rem}
@@ -316,7 +337,7 @@ html.sv-navidad-abierta{overflow:hidden}
     <div class="sv-topbar-links">
       <a href="mailto:hola@desguacessoliva.com">hola@desguacessoliva.com</a>
       <a href="tel:+34649903695">649 903 695</a>
-      <a href="tel:+34951841810" title="Eli, nuestra asistente virtual: busca tu pieza y toma nota a cualquier hora">Asistente 24 h: 951 84 18 10</a>
+      <a href="#asistente" title="Eli, nuestra asistente virtual, por teléfono y WhatsApp a cualquier hora">Asistente 24 h: 951 84 18 10</a>
     </div>
   </div>
 </div>
@@ -460,6 +481,30 @@ html.sv-navidad-abierta{overflow:hidden}
   </div>
 </section>
 
+<!-- Eli, la asistente virtual: teléfono y WhatsApp -->
+<section class="sv-eli" id="asistente">
+  <div class="sv-wrap">
+    <div>
+      <p class="sv-eyebrow">Asistente virtual, las 24 horas</p>
+      <h2 class="sv-h2">Pídele tu pieza a Eli</h2>
+      <p class="sv-lead">Dile qué pieza buscas y para qué coche. Te mira el stock y te da el precio al momento, también de noche y en festivos. Por WhatsApp te hace el pedido; por teléfono toma nota y te llamamos.</p>
+      <div class="sv-eli-botones">
+        <a class="sv-eli-wa" href="https://wa.me/34951841810?text=Hola%2C%20busco%20una%20pieza%20para%20mi%20coche" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.2-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.5-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5 0-.1-.6-1.4-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-1 .9-1 2.3 0 1.4 1 2.7 1.2 2.9.1.2 2 3.1 5 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.1-1.3 0-.1-.2-.2-.5-.3zM12 2A10 10 0 0 0 3.4 17l-1.4 5 5.1-1.3A10 10 0 1 0 12 2z"/></svg><span><small>Escríbele por WhatsApp</small>951 84 18 10</span></a>
+        <a class="sv-eli-tel" href="tel:+34951841810"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720c.127.960.361 1.903.700 2.810a2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45c.907.339 1.850.573 2.810.700A2 2 0 0 1 22 16.920z"/></svg><span><small>Llámala por teléfono</small>951 84 18 10</span></a>
+      </div>
+      <p class="sv-eli-nota">Eli es una inteligencia artificial y puede equivocarse. ¿Prefieres hablar con una persona? Llama o escribe al <a href="tel:+34649903695">649 903 695</a>, de lunes a viernes de 8:00 a 16:00. <a href="/privacidad#asistente">Privacidad</a> · <a href="/aviso-legal#pedidos">Condiciones de los pedidos</a></p>
+    </div>
+    <img class="sv-eli-robot" src="assets/soliva-bot.webp" alt="" width="517" height="600" loading="lazy" decoding="async">
+    <figure class="sv-eli-chat" style="margin:0">
+      <p class="yo">Hola, ¿tenéis un alternador para un Clio de 2005?</p>
+      <p><b>Alternador</b> · Renault Clio<br>💶 45,00 € · IVA incluido<br>¿Quiere pedirlo?</p>
+      <p class="yo">Sí, lo recojo allí</p>
+      <p>✅ <b>Pedido hecho.</b> Le guardamos la pieza 72 horas.</p>
+      <figcaption>Conversación de ejemplo</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- Todo lo que necesitas saber -->
 <section class="info-section" id="guia">
   <p class="sv-eyebrow">Guías y consejos</p>
@@ -543,7 +588,7 @@ html.sv-navidad-abierta{overflow:hidden}
         <h3>Directamente con nosotros</h3>
         <p>Escríbenos por WhatsApp: te confirmamos la compatibilidad, el estado y el precio de la pieza antes de comprar.</p>
         <a class="sv-btn sv-btn-ghost" href="https://wa.me/34649903695" target="_blank" rel="noopener">WhatsApp 649 903 695</a>
-        <p class="sv-asistente">¿Fuera de horario? Llama a <strong>Eli, nuestra asistente virtual</strong>: te mira la pieza y el precio, o toma nota para que te llamemos. <a href="tel:+34951841810">951 84 18 10</a> · <a href="/privacidad#asistente">Privacidad</a></p>
+        <p class="sv-asistente">¿Fuera de horario? Llama o escribe a <strong>Eli, nuestra asistente virtual</strong>. <a href="#asistente">951 84 18 10</a></p>
       </article>
     </div>
   </div>
@@ -575,7 +620,7 @@ html.sv-navidad-abierta{overflow:hidden}
           <span class="contact-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720c.127.960.361 1.903.700 2.810a2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45c.907.339 1.850.573 2.810.700A2 2 0 0 1 22 16.920z"/></svg>
           </span>
-          <a href="tel:+34951841810">951 84 18 10 · Asistente virtual 24 h</a>
+          <a href="tel:+34951841810">951 84 18 10 · Asistente 24 h, llamadas y WhatsApp</a>
         </li>
         <li>
           <span class="contact-icon" aria-hidden="true">
